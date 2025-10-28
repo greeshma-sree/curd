@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="text-danger">Contact App</h1>
+        <div class="card p-3 shadow-lg mt-4 ">
+            <div class="row">
+                <div class="col-md-5">
+                    <input type="text" placeholder="Enter name......" id="name" class="form-control">
+
+                </div>
+                <div class="col-md-5">
+                    <input type="text" placeholder="Enter phone number......" id="phone" class="form-control">
+
+                </div>
+                <div class="col-md-2">
+                    <button onclick="addContact()" class="btn btn-success w-50">ADD</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="card mt-4 p-3 shadow-lg">
+        <h5>Send Contacts</h5>
+        <table class="table table-border text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="contactTable">
+
+            </tbody>
+        </table>
+    </div>
+</body>
+<script>
+    //get
+    function getContact() {
+        return JSON.parse(localStorage.getItem("contacts")) || []
+    }
+
+    //save
+
+    function saveContact(contacts) {
+        localStorage.setItem("contacts", JSON.stringify(contacts))
+
+    }
+    //display contact
+
+    function displayContact() {
+        let contacts = getContact()
+        let table = document.getElementById("contactTable")
+        table.innerHTML = ""
+        contacts.forEach((user, index) => {
+            table.innerHTML += ` <tr>
+                    <td>${user.name}</td>
+                    <td>${user.phone}</td>
+                    <td>
+                        <button onclick="editContact(${index})" class="btn btn-warning">EDIT</button>
+                        <button onclick="deleteContact(${index})" class="btn btn-danger">DELETE</button>
+                    </td>
+                </tr>`
+        })
+    }
+
+
+    //add contact
+    function addContact() {
+
+        let name = document.getElementById("name").value
+        let phone = document.getElementById("phone").value
+        if (name && phone) {
+
+            let contacts = getContact()
+            contacts.push({ name, phone })
+            saveContact(contacts)
+            displayContact()
+            clearInput()
+
+        } else {
+            alert("Enter Name and Phone number.......!")
+        }
+    }
+    displayContact()
+
+    //delete contact
+
+    function deleteContact(index) {
+        let contacts = getContact()
+        contacts.splice(index, 1)
+        saveContact(contacts)
+        displayContact()
+
+    }
+
+    //clear input
+
+    function clearInput() {
+        document.getElementById("name").value = ""
+        document.getElementById("phone").value = ""
+    }
+    displayContact()
+
+    //Edit contact
+    function editContact(index) {
+        let contacts = getContact()
+        document.getElementById("name").value = contacts[index].name
+        document.getElementById("phone").value = contacts[index].phone
+
+        //remove old contact
+        contacts.splice(index, 1)
+
+        saveContact(contacts)
+        displayContact()
+    }
+
+</script>
+
+</html>
